@@ -147,18 +147,6 @@ Updater từ chối ghi đè nếu phát hiện file local bị sửa, file mớ
 
 Nếu bạn cài từ ZIP thay vì Git clone, manifest có thể không chứa commit ban đầu. Script vẫn kiểm tra hash và VERSION nhưng sẽ từ chối thay thế nội dung khác có cùng phiên bản nếu không xác định được lịch sử commit. Khuyến nghị cài từ Git clone để hỗ trợ cập nhật theo từng commit.
 
-## Chuyển từ Vu Workflow (v1.0)
-
-Chỉ dành cho người dùng đã cài bản tên cũ. Đóng các session agent trước khi chuyển tên:
-
-```sh
-git clone https://github.com/longzu-ComputerScience/vmax-workflow.git
-cd vmax-workflow
-python vmax-workflow/scripts/install.py --migrate-legacy
-```
-
-Installer kiểm tra bản cũ, đổi tên đường dẫn Skill, bootstrap và thư mục lưu quy tắc học được; giữ toàn bộ bản cũ cùng cấu hình trong backup. Không tạo thêm bản Skill đang hoạt động song song. Nếu Skill cũ có chỉnh sửa riêng, installer dừng và in fingerprint. Hãy kiểm tra diff và backup trước khi chạy lại với `--migrate-legacy --accept-legacy-digest <fingerprint>`. Tùy chọn này xác nhận chấp nhận thay thế bản local đã kiểm tra, không tự merge thay đổi cá nhân vào Skill mới.
-
 ## Gỡ cài đặt
 
 Để gỡ cài đặt, đóng các session agent, xóa riêng khối hướng dẫn `vmax-workflow` có marker trong hai file cấu hình cấp người dùng, sau đó xóa directory junction hoặc symbolic link của Claude Code (không xóa qua liên kết đến thư mục gốc). Chỉ xóa bản Skill gốc nếu không còn sử dụng. Giữ lại kho quy tắc học được và backup trừ khi bạn muốn xóa chúng.
