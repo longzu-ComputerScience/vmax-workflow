@@ -1,6 +1,6 @@
 # Quality without generic AI output
 
-Use as a review lens, not a ban on every pattern or a detector of AI authorship. Match existing design, audience, rubric, content and workflow. Improve the actual outcome; never cosmetically disguise fabricated work. Vu's explicit punctuation preference (short hyphen only in authored prose) is a rule, not proof of AI authorship.
+Use as a review lens, not a ban on every pattern or a detector of AI authorship. Match existing design, audience, rubric, content and workflow. Improve the actual outcome; never cosmetically disguise fabricated work. The workflow's explicit punctuation preference (short hyphen only in authored prose) is a rule, not proof of AI authorship.
 
 ## UI/UX and product
 - Inspect the existing UI, accepted design/history and real user journey; identify what is broken or redundant. Compare a few relevant product references only when needed. Establish a coherent visual direction, hierarchy, density, typography, spacing, colors, motion and responsive behavior appropriate to the product. Keep design tokens and reusable components consistent. Prefer one clear primary action and minimal copy; avoid unrequested redesigns.

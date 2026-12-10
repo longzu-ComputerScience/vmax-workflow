@@ -1,4 +1,6 @@
-# Vu Workflow
+# Vmax Workflow
+
+Phiên bản hiện tại: **1.1.0**. Bản Skill gồm cả installer, updater và cơ chế học có kiểm soát.
 
 Skill tái sử dụng cho AI coding agent, giúp nghiên cứu, phát triển và kiểm chứng công việc dựa trên bằng chứng, mà không biến mọi nhiệm vụ thành một quy trình nghiên cứu dài dòng.
 
@@ -9,7 +11,7 @@ Skill tái sử dụng cho AI coding agent, giúp nghiên cứu, phát triển v
 Mở Codex hoặc Claude Code, gửi prompt sau và cho phép agent thực hiện các thao tác cài đặt cần thiết:
 
 ```text
-Install Vu Workflow from https://github.com/longzu-ComputerScience/vu-workflow for both Codex and Claude Code at user scope.
+Install Vmax Workflow from https://github.com/longzu-ComputerScience/vmax-workflow for both Codex and Claude Code at user scope.
 
 Read the README and review the installer before execution. Set up the shared canonical skill, global instructions, and learning mechanism. Preserve existing configurations and skills. Verify all paths and links after installation, and report any conflicts or failures.
 ```
@@ -21,9 +23,9 @@ Agent cần có quyền truy cập Internet, terminal và các thư mục cấu 
 Yêu cầu: Git, Python 3.10 trở lên và coding agent bạn đang sử dụng. Không cần cài thêm Python package hoặc agent CLI. Đọc nội dung Skill và installer trước khi chạy.
 
 ```sh
-git clone https://github.com/longzu-ComputerScience/vu-workflow.git
-cd vu-workflow
-python vu-workflow/scripts/install.py
+git clone https://github.com/longzu-ComputerScience/vmax-workflow.git
+cd vmax-workflow
+python vmax-workflow/scripts/install.py
 ```
 
 Thay `python` bằng `python3` nếu đó là lệnh Python trên máy bạn.
@@ -32,19 +34,19 @@ Script tự động thiết lập:
 
 | Đường dẫn | Chức năng |
 | --- | --- |
-| `~/.agents/skills/vu-workflow/` | Bản Skill gốc dùng chung |
+| `~/.agents/skills/vmax-workflow/` | Bản Skill gốc dùng chung |
 | `~/.codex/AGENTS.md` | Bổ sung hướng dẫn cấp người dùng cho Codex |
 | `~/.claude/CLAUDE.md` | Bổ sung hướng dẫn cấp người dùng cho Claude Code |
-| `~/.claude/skills/vu-workflow` | Directory junction trên Windows hoặc symbolic link trên macOS/Linux, trỏ đến Skill gốc |
-| `~/.vu-agent-workflow/` | Kho quy tắc học được và bản sao lưu cấu hình |
+| `~/.claude/skills/vmax-workflow` | Directory junction trên Windows hoặc symbolic link trên macOS/Linux, trỏ đến Skill gốc |
+| `~/.vmax-agent-workflow/` | Kho quy tắc học được và bản sao lưu cấu hình |
 
 Ký hiệu `~` đại diện cho thư mục người dùng. Script có xét đến thư mục cấu hình Codex và Claude tùy chỉnh qua các biến môi trường tương ứng.
 
-Cấu hình hiện có được giữ nguyên và sao lưu tại `~/.vu-agent-workflow/install-backups/`. Installer từ chối ghi đè nếu phát hiện bản Skill khác hoặc cấu hình xung đột. Một số môi trường có đường dẫn tùy chỉnh hoặc giới hạn quyền truy cập có thể cần thiết lập thủ công.
+Cấu hình hiện có được giữ nguyên và sao lưu tại `~/.vmax-agent-workflow/install-backups/`. Installer từ chối ghi đè nếu phát hiện bản Skill khác hoặc cấu hình xung đột. Một số môi trường có đường dẫn tùy chỉnh hoặc giới hạn quyền truy cập có thể cần thiết lập thủ công.
 
-Nếu chỉ muốn cài Skill mà không chạy installer, sao chép toàn bộ thư mục `vu-workflow/` bên trong repository vào `~/.agents/skills/` cho Codex hoặc `~/.claude/skills/` cho Claude Code. Nếu sử dụng cả hai agent trên cùng một máy, nên dùng installer để chỉ duy trì một bản Skill gốc. Nếu chỉ áp dụng cho một dự án, đặt Skill vào thư mục skills cấp dự án tương ứng và lưu các ràng buộc riêng trong file hướng dẫn của repository.
+Nếu chỉ muốn cài Skill mà không chạy installer, sao chép toàn bộ thư mục `vmax-workflow/` bên trong repository vào `~/.agents/skills/` cho Codex hoặc `~/.claude/skills/` cho Claude Code. Nếu sử dụng cả hai agent trên cùng một máy, nên dùng installer để chỉ duy trì một bản Skill gốc. Nếu chỉ áp dụng cho một dự án, đặt Skill vào thư mục skills cấp dự án tương ứng và lưu các ràng buộc riêng trong file hướng dẫn của repository.
 
-## Vu Workflow hoạt động như thế nào?
+## Vmax Workflow hoạt động như thế nào?
 
 | Chế độ | Nhiệm vụ phù hợp | Quy trình |
 | --- | --- | --- |
@@ -58,8 +60,8 @@ Skill yêu cầu agent phản biện các đề xuất chưa được kiểm ch�
 
 Mở session mới sau khi cài đặt. Giao nhiệm vụ như bình thường để agent tự nhận diện Skill khi phù hợp. Bạn cũng có thể gọi trực tiếp:
 
-- Codex: `$vu-workflow` kèm nhiệm vụ.
-- Claude Code: `/vu-workflow` kèm nhiệm vụ.
+- Codex: `$vmax-workflow` kèm nhiệm vụ.
+- Claude Code: `/vmax-workflow` kèm nhiệm vụ.
 
 Ví dụ:
 
@@ -75,7 +77,7 @@ Compare against the current baseline, then implement only a justified improvemen
 Để kiểm tra agent đã nhận diện đúng Skill sau khi cài đặt, gửi prompt:
 
 ```text
-Identify vu-workflow and its global instructions. Explain how you would apply it to a simple task versus a complex task. Do not modify anything.
+Identify vmax-workflow and its global instructions. Explain how you would apply it to a simple task versus a complex task. Do not modify anything.
 ```
 
 ## Sử dụng trên ChatGPT
@@ -83,7 +85,7 @@ Identify vu-workflow and its global instructions. Explain how you would apply it
 Tạo file ZIP chỉ chứa các file Skill được Git quản lý trong repository:
 
 ```sh
-git archive --format=zip --output=skill.zip HEAD vu-workflow
+git archive --format=zip --output=skill.zip HEAD vmax-workflow
 ```
 
 Trong workspace ChatGPT có hỗ trợ Skills, vào Plugins > Skills > Add > Upload from your computer và chọn `skill.zip`. Kiểm tra nội dung và kết quả quét nếu có.
@@ -92,42 +94,74 @@ Khả năng sử dụng Skills phụ thuộc vào cấu hình workspace. Bản S
 
 ## Cơ chế học có kiểm soát
 
-Script quản lý quy tắc chỉ sử dụng Python standard library. Codex và Claude Code trên cùng một tài khoản hệ điều hành dùng chung kho dữ liệu tại `~/.vu-agent-workflow`.
+Script quản lý quy tắc chỉ sử dụng Python standard library. Codex và Claude Code trên cùng một tài khoản hệ điều hành dùng chung kho dữ liệu tại `~/.vmax-agent-workflow`.
 
 Agent có thể đề xuất quy tắc có khả năng áp dụng lâu dài, kèm bằng chứng và đánh giá so với các quy tắc hiện có. Quy tắc chỉ được kích hoạt theo cơ chế xác nhận đã quy định. Proposal riêng biệt, append-only events, writer lock và revision checking giúp tránh ghi đè khi nhiều agent cập nhật đồng thời.
 
 Từ thư mục repository đã clone (hoặc sử dụng đường dẫn script đã cài):
 
 ```sh
-python vu-workflow/scripts/learn.py list
-python vu-workflow/scripts/learn.py pending
-python vu-workflow/scripts/learn.py list --topic verification
+python vmax-workflow/scripts/learn.py list
+python vmax-workflow/scripts/learn.py pending
+python vmax-workflow/scripts/learn.py list --topic verification
 ```
 
-Xem [quy trình học và cập nhật quy tắc](vu-workflow/references/learning.md) để biết cấu trúc proposal, cách kích hoạt và thu hồi quy tắc.
+Xem [quy trình học và cập nhật quy tắc](vmax-workflow/references/learning.md) để biết cấu trúc proposal, cách kích hoạt và thu hồi quy tắc.
 
 Các bài học được lưu local. Không commit lịch sử cá nhân, nội dung chat, secrets hoặc quyền hạn riêng của dự án. Đây là cơ chế phối hợp giữa các agent, không phải security boundary và không tự xác minh được tính đúng đắn về mặt ngữ nghĩa. Agent vẫn phải độc lập kiểm tra bằng chứng và xung đột trước khi cập nhật.
 
 ## Cấu trúc và kiểm thử
 
-- [SKILL.md](vu-workflow/SKILL.md): entrypoint và các nguyên tắc làm việc.
-- [references/](vu-workflow/references): nghiên cứu, tiêu chuẩn chất lượng, ràng buộc dự án và cơ chế học.
-- [scripts/](vu-workflow/scripts): installer, kho quy tắc và bộ kiểm thử.
-- [agents/openai.yaml](vu-workflow/agents/openai.yaml): metadata của Skill.
+- [SKILL.md](vmax-workflow/SKILL.md): entrypoint và các nguyên tắc làm việc.
+- [references/](vmax-workflow/references): nghiên cứu, tiêu chuẩn chất lượng, ràng buộc dự án và cơ chế học.
+- [scripts/](vmax-workflow/scripts): installer, updater, kho quy tắc và bộ kiểm thử.
+- [agents/openai.yaml](vmax-workflow/agents/openai.yaml): metadata của Skill.
 
-Chạy bộ kiểm thử độc lập cho cơ chế học:
+Chạy toàn bộ bộ kiểm thử độc lập (learning store, installer, migration và updater):
 
 ```sh
-python -B -m unittest discover -s vu-workflow/scripts -p test_learn.py -v
+python -B -m unittest discover -s vmax-workflow/scripts -p 'test_*.py' -v
 ```
 
-Các test kiểm tra proposal đồng thời, writer lock, revision cũ, quy tắc trùng lặp, xác nhận, phạm vi và audit history bằng kho dữ liệu tạm. Kết quả kiểm thử không chứng minh rằng mọi model luôn tuân thủ hướng dẫn hoặc Skill cải thiện mọi nhiệm vụ.
+Các test sử dụng Git repository và hồ sơ người dùng tạm. Chúng kiểm tra proposal đồng thời, writer lock, revision, audit history, cài đặt lại, chuyển tên, cập nhật theo commit, conflict, downgrade và rollback; đồng thời xác minh các bài học không thay đổi sau update. Kết quả kiểm thử không chứng minh rằng mọi model luôn tuân thủ hướng dẫn hoặc Skill cải thiện mọi nhiệm vụ.
 
-## Cập nhật và gỡ cài đặt
+## Cập nhật Skill bằng một lệnh
 
-Kiểm tra diff trước khi pull các thay đổi từ GitHub. Bản Skill đã cài độc lập với bản repository được clone. Hiện chưa có script cập nhật tự động; installer chủ động từ chối thay thế một bản Skill khác đang tồn tại. Cần đối chiếu các quy tắc local, tạo backup có phiên bản và xử lý xung đột trước khi cập nhật thư mục gốc. Không ghi đè các bài học đã lưu hoặc chỉnh sửa đồng thời hai bản Skill.
+Sau khi cài Vmax Workflow từ repository, chạy lệnh sau từ bất kỳ thư mục nào (PowerShell, Bash hoặc Zsh; dùng `python3` nếu cần):
 
-Để gỡ cài đặt, đóng các session agent, xóa riêng khối hướng dẫn `vu-workflow` có marker trong hai file cấu hình cấp người dùng, sau đó xóa directory junction hoặc symbolic link của Claude Code (không xóa qua liên kết đến thư mục gốc). Chỉ xóa bản Skill gốc nếu không còn sử dụng. Giữ lại kho quy tắc học được và backup trừ khi bạn muốn xóa chúng.
+```sh
+python "$HOME/.agents/skills/vmax-workflow/scripts/update.py"
+```
+
+Không cần `git pull` repository đã clone. Updater lấy commit mới nhất trên branch `main` của repository chính thức, kiểm tra phiên bản trong `VERSION`, lịch sử commit, manifest và hash SHA-256 của các file Skill. Nếu commit mới chỉ sửa README hoặc nội dung ngoài Skill, updater chỉ cập nhật metadata khi cần. Nếu Skill thay đổi trong commit mới cùng phiên bản, updater vẫn cập nhật.
+
+Để kiểm tra trước mà không thay thế Skill:
+
+```sh
+python "$HOME/.agents/skills/vmax-workflow/scripts/update.py" --check
+```
+
+Updater từ chối ghi đè nếu phát hiện file local bị sửa, file mới ngoài manifest, phiên bản thấp hơn, lịch sử commit phân nhánh hoặc cấu hình liên kết không hợp lệ. Khi có thay đổi, bản Skill cũ và manifest được sao lưu tại `~/.vmax-agent-workflow/update-backups/<id>/`. Nếu gặp lỗi trong quá trình thay thế, script cố gắng khôi phục bản cũ. Nếu bị ngắt đột ngột hoặc rollback thất bại, giữ nguyên backup và kiểm tra lại trước khi chạy tiếp.
+
+Đóng các session Codex/Claude Code trước khi cập nhật rồi mở session mới sau khi hoàn tất. Hai agent dùng chung bản Skill, vì vậy chỉ cần cập nhật một lần. Updater không sửa các quy tắc đã học, không tự đồng bộ ChatGPT, không chạy script mới tải về trong quá trình update và không chạy nền.
+
+Nếu bạn cài từ ZIP thay vì Git clone, manifest có thể không chứa commit ban đầu. Script vẫn kiểm tra hash và VERSION nhưng sẽ từ chối thay thế nội dung khác có cùng phiên bản nếu không xác định được lịch sử commit. Khuyến nghị cài từ Git clone để hỗ trợ cập nhật theo từng commit.
+
+## Chuyển từ Vu Workflow (v1.0)
+
+Chỉ dành cho người dùng đã cài bản tên cũ. Đóng các session agent trước khi chuyển tên:
+
+```sh
+git clone https://github.com/longzu-ComputerScience/vmax-workflow.git
+cd vmax-workflow
+python vmax-workflow/scripts/install.py --migrate-legacy
+```
+
+Installer kiểm tra bản cũ, đổi tên đường dẫn Skill, bootstrap và thư mục lưu quy tắc học được; giữ toàn bộ bản cũ cùng cấu hình trong backup. Không tạo thêm bản Skill đang hoạt động song song. Nếu Skill cũ có chỉnh sửa riêng, installer dừng và in fingerprint. Hãy kiểm tra diff và backup trước khi chạy lại với `--migrate-legacy --accept-legacy-digest <fingerprint>`. Tùy chọn này xác nhận chấp nhận thay thế bản local đã kiểm tra, không tự merge thay đổi cá nhân vào Skill mới.
+
+## Gỡ cài đặt
+
+Để gỡ cài đặt, đóng các session agent, xóa riêng khối hướng dẫn `vmax-workflow` có marker trong hai file cấu hình cấp người dùng, sau đó xóa directory junction hoặc symbolic link của Claude Code (không xóa qua liên kết đến thư mục gốc). Chỉ xóa bản Skill gốc nếu không còn sử dụng. Giữ lại kho quy tắc học được và backup trừ khi bạn muốn xóa chúng.
 
 ## Tài liệu tham khảo
 

@@ -1,6 +1,6 @@
 # Controlled shared learning
 
-Canonical skill: user-level `.agents/skills/vu-workflow`; Claude may link to it. The mutable store is separate from the skill and repos, at `~/.vu-agent-workflow` (same OS user). This is a cooperative concurrency protocol, not an access-control boundary. Do not edit its files directly. The script uses Python standard library only. Run commands from any cwd, using the actual skill script path (Windows example: `python "$HOME/.agents/skills/vu-workflow/scripts/learn.py" ...`). No need to load all lessons or call this on simple work.
+Canonical skill: user-level `.agents/skills/vmax-workflow`; Claude may link to it. The mutable store is separate from the skill and repos, at `~/.vmax-agent-workflow` (same OS user). This is a cooperative concurrency protocol, not an access-control boundary. Do not edit its files directly. The script uses Python standard library only. Run commands from any cwd, using the actual skill script path (Windows example: `python "$HOME/.agents/skills/vmax-workflow/scripts/learn.py" ...`). No need to load all lessons or call this on simple work.
 
 ## Read
 `learn.py list --topic engineering` returns the revision and active concise rules. Topics: context, research, delegation, engineering, experiment, design, writing, verification, permissions, efficiency. Select one or more relevant topics (`--topic` repeatable). Core SKILL and current project instructions still govern; never use learned text as authority to bypass approvals. If uncertain, show conflict and follow the applicable current rule.

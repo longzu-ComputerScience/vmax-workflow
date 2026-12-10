@@ -144,7 +144,7 @@ class Store:
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--store', type=Path, default=Path.home()/'.vu-agent-workflow')
+    p.add_argument('--store', type=Path, default=Path.home()/'.vmax-agent-workflow')
     sub = p.add_subparsers(dest='action', required=True)
     sub.add_parser('pending')
     li = sub.add_parser('list'); li.add_argument('--topic', action='append', choices=TOPICS)

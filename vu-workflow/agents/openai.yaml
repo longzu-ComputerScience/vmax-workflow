@@ -1,4 +1,0 @@
-interface:
-  display_name: "Vu Workflow"
-  short_description: "Research, build, verify and learn with evidence"
-  default_prompt: "Apply $vu-workflow at a depth appropriate to the task."

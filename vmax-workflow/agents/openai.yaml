@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vmax Workflow"
+  short_description: "Research, build, verify and learn with evidence"
+  default_prompt: "Apply $vmax-workflow at a depth appropriate to the task."
