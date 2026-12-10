@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.vu-agent-workflow/
+install-backups/
+proposal.json
+*.log
+skill.zip
+*.b64
+.DS_Store
+Thumbs.db
