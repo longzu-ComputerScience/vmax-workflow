@@ -1,6 +1,6 @@
 # Vmax Workflow
 
-Phiên bản hiện tại: **1.1.0**. Bản Skill gồm cả installer, updater và cơ chế học có kiểm soát.
+Phiên bản hiện tại: **1.1.1**. Bản Skill gồm cả installer, updater và cơ chế học có kiểm soát.
 
 Skill tái sử dụng cho AI coding agent, giúp nghiên cứu, phát triển và kiểm chứng công việc dựa trên bằng chứng, mà không biến mọi nhiệm vụ thành một quy trình nghiên cứu dài dòng.
 
@@ -117,13 +117,13 @@ Các bài học được lưu local. Không commit lịch sử cá nhân, nội 
 - [scripts/](vmax-workflow/scripts): installer, updater, kho quy tắc và bộ kiểm thử.
 - [agents/openai.yaml](vmax-workflow/agents/openai.yaml): metadata của Skill.
 
-Chạy toàn bộ bộ kiểm thử độc lập (learning store, installer, migration và updater):
+Chạy toàn bộ bộ kiểm thử độc lập (learning store, installer và updater):
 
 ```sh
 python -B -m unittest discover -s vmax-workflow/scripts -p 'test_*.py' -v
 ```
 
-Các test sử dụng Git repository và hồ sơ người dùng tạm. Chúng kiểm tra proposal đồng thời, writer lock, revision, audit history, cài đặt lại, chuyển tên, cập nhật theo commit, conflict, downgrade và rollback; đồng thời xác minh các bài học không thay đổi sau update. Kết quả kiểm thử không chứng minh rằng mọi model luôn tuân thủ hướng dẫn hoặc Skill cải thiện mọi nhiệm vụ.
+Các test sử dụng Git repository và hồ sơ người dùng tạm. Chúng kiểm tra proposal đồng thời, writer lock, revision, audit history, cài đặt lại, cập nhật theo commit, conflict, downgrade và rollback; đồng thời xác minh các bài học không thay đổi sau update. Kết quả kiểm thử không chứng minh rằng mọi model luôn tuân thủ hướng dẫn hoặc Skill cải thiện mọi nhiệm vụ.
 
 ## Cập nhật Skill bằng một lệnh
 

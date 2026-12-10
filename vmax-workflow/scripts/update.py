@@ -53,10 +53,6 @@ def files(root):
     return result
 
 
-def digest(mapping):
-    return hashlib.sha256(json.dumps(mapping,sort_keys=True,separators=(',',':')).encode()).hexdigest()
-
-
 def version(root):
     value = (root/'VERSION').read_text(encoding='utf-8').strip()
     version_key(value)
@@ -170,8 +166,6 @@ def check_topology(home):
         start,end=b'<!-- vmax-workflow:start -->',b'<!-- vmax-workflow:end -->'
         if data.count(start)!=1 or data.count(end)!=1 or b'~/.agents/skills/vmax-workflow/SKILL.md' not in data.split(start)[1].split(end)[0]:
             raise RuntimeError('global bootstrap conflict: '+str(cfg))
-    if any(os.path.lexists(p) for p in (canon.with_name('vu-workflow'),link.with_name('vu-workflow'),Path(home)/'.vu-agent-workflow')):
-        raise RuntimeError('legacy installation or store also exists; reconcile before updating')
     return canon,state
 
 

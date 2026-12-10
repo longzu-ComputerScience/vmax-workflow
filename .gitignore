@@ -4,7 +4,6 @@ __pycache__/
 .env
 .env.*
 .vmax-agent-workflow/
-.vu-agent-workflow/
 install-backups/
 proposal.json
 *.log

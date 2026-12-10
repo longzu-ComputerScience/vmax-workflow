@@ -1,4 +1,4 @@
-"""Isolated integration tests for install, migration and update."""
+"""Isolated integration tests for install and update."""
 import json
 import os
 from pathlib import Path
@@ -144,36 +144,6 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(update.files(self.canon),before)
         self.assertEqual((self.state/'installation.json').read_bytes(),meta)
         self.assertTrue(self.link.samefile(self.canon))
-
-    def test_legacy_migration(self):
-        old=self.canon.with_name('vu-workflow')
-        link=self.link.with_name('vu-workflow')
-        state=self.home/'.vu-agent-workflow'
-        old.mkdir(parents=True)
-        (old/'SKILL.md').write_text('legacy custom content')
-        state.mkdir()
-        (state/'private-note.txt').write_text('keep')
-        st=Store(state)
-        p=dict(agent='test',topic='verification',rule='Legacy rule',evidence='Test evidence',baseline='Baseline',evaluation='Trial',scope='global',conflict_review='Reviewed',user_confirmation='Synthetic confirmation')
-        st.promote(st.propose(p),st.snapshot()[0])
-        previous=st.snapshot()
-        install.make_link(link,old)
-        for c in self.configs:
-            c.write_bytes(c.read_bytes()+b'\n'+install.OLD_BLOCK+b'\n')
-        with self.assertRaisesRegex(RuntimeError,'legacy skill modified'):
-            install.install(self.home,self.source,self.first,True)
-        self.assertTrue(old.exists())
-        install.install(self.home,self.source,self.first,True,update.digest(update.files(old)))
-        self.assertFalse(old.exists())
-        self.assertFalse(os.path.lexists(link))
-        self.assertFalse(state.exists())
-        self.assertEqual((self.state/'private-note.txt').read_text(),'keep')
-        self.assertEqual(Store(self.state).snapshot(),previous)
-        self.assertTrue(self.link.samefile(self.canon))
-        self.assertTrue(any((b/'SKILL.md').read_text()=='legacy custom content' for b in (self.state/'install-backups').glob('*/legacy-skill')))
-        for c in self.configs:
-            self.assertIn(b'Existing user instructions.',c.read_bytes())
-            self.assertNotIn(b'<!-- vu-workflow:start -->',c.read_bytes())
 
     def test_dirty_source(self):
         (self.source/'SKILL.md').write_text('changed')

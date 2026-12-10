@@ -2,7 +2,7 @@
 name: vmax-workflow
 description: Evidence-driven workflow for coding, debugging, research, ML experiments, product design, deployments, technical artifacts, reviews, and delegation to coding agents. Use for implementation or investigation with real project state, especially multi-step changes, uncertain proposals, competition experiments, and work spanning agents. Scale effort to risk and complexity; a simple edit or explanation does not require a full research cycle. Preserve project-specific constraints and verify consequential work before claiming success.
 ---
-# Vmax Workflow (v1.1.0)
+# Vmax Workflow (v1.1.1)
 
 ## Operating contract
 
