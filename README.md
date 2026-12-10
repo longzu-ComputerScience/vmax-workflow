@@ -82,15 +82,37 @@ Identify vmax-workflow and its global instructions. Explain how you would apply 
 
 ## Sử dụng trên ChatGPT
 
-Tạo file ZIP chỉ chứa các file Skill được Git quản lý trong repository:
+### Cài đặt bằng ChatGPT
 
-```sh
-git archive --format=zip --output=skill.zip HEAD vmax-workflow
+Nếu chỉ sử dụng ChatGPT, bạn không cần cài Git, Python, Codex hay Claude Code. Gửi prompt sau trong một cuộc chat có hỗ trợ Skills:
+
+```text
+Install Vmax Workflow as a reusable ChatGPT skill from https://github.com/longzu-ComputerScience/vmax-workflow.
+
+Read the README and retrieve the complete inner vmax-workflow directory from the latest commit on main, including SKILL.md and all supporting files. Identify the source commit and version. Preserve the original skill contents; do not recreate missing files from snippets or rewrite its rules. Review the files for safety, validate the skill, and package only that directory as skill.zip.
+
+If your workspace supports skill creation or installation from chat, prepare the skill for installation and present any required review or confirmation. Otherwise, return the validated skill.zip as a downloadable file and explain exactly how to upload it through the Skills page. If you cannot retrieve the complete source, ask me to upload the repository ZIP instead of guessing.
+
+Do not run the local Codex/Claude installer or updater, modify my computer, change Custom Instructions, or claim installation succeeded without confirmation.
 ```
 
-Trong workspace ChatGPT có hỗ trợ Skills, vào Plugins > Skills > Add > Upload from your computer và chọn `skill.zip`. Kiểm tra nội dung và kết quả quét nếu có.
+ChatGPT có thể chuẩn bị Skill ngay trong cuộc chat nếu workspace và công cụ hiện có hỗ trợ. Người dùng vẫn cần kiểm tra nội dung, xác nhận cài đặt và xử lý yêu cầu review nếu có.
 
-Khả năng sử dụng Skills phụ thuộc vào cấu hình workspace. Bản Skill trên ChatGPT độc lập với bản cài trên máy; các quy tắc học được từ Codex hoặc Claude Code không tự động đồng bộ lên ChatGPT.
+### Import ZIP thủ công
+
+1. Tải repository từ GitHub bằng **Code > Download ZIP**, sau đó giải nén và nén lại riêng thư mục `vmax-workflow/` bên trong thành `skill.zip`. Không nén toàn bộ repository.
+2. Hoặc nếu đã clone repository, chạy lệnh sau từ thư mục gốc của repository:
+
+   ```sh
+   git archive --format=zip --output=skill.zip HEAD vmax-workflow
+   ```
+
+3. Mở [Skills trong ChatGPT](https://chatgpt.com/skills), hoặc vào Plugins > Skills.
+4. Chọn **Create > Upload from your computer**, chọn `skill.zip`, kiểm tra kết quả security scan và xác nhận nếu được yêu cầu.
+
+Xem [hướng dẫn chính thức của OpenAI](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) nếu giao diện thay đổi hoặc workspace giới hạn quyền sử dụng Skills.
+
+Bản Skill trên ChatGPT độc lập với bản cài trên máy. `update.py` và learning store của Codex/Claude Code không tự động đồng bộ lên ChatGPT. Khi GitHub có bản mới, đóng gói lại hoặc gửi prompt trên để chuẩn bị bản mới, sau đó cập nhật Skill trên ChatGPT và tránh giữ đồng thời hai bản đang hoạt động.
 
 ## Cơ chế học có kiểm soát
 
