@@ -151,6 +151,22 @@ Nếu bạn cài từ ZIP thay vì Git clone, manifest có thể không chứa c
 
 Để gỡ cài đặt, đóng các session agent, xóa riêng khối hướng dẫn `vmax-workflow` có marker trong hai file cấu hình cấp người dùng, sau đó xóa directory junction hoặc symbolic link của Claude Code (không xóa qua liên kết đến thư mục gốc). Chỉ xóa bản Skill gốc nếu không còn sử dụng. Giữ lại kho quy tắc học được và backup trừ khi bạn muốn xóa chúng.
 
+Để có thể cài lại sau này, sao lưu và xóa riêng manifest cài đặt đang hoạt động (`~/.vmax-agent-workflow/installation.json`) sau khi gỡ Skill thành công. Không xóa toàn bộ thư mục `~/.vmax-agent-workflow/`.
+
+### Gỡ cài đặt bằng AI coding agent
+
+Nếu muốn agent tự gỡ cài đặt, hãy gửi prompt sau trong Codex hoặc Claude Code. Đóng các session khác đang sử dụng Skill trước khi thực hiện.
+
+```text
+Uninstall Vmax Workflow from my user-level Codex and Claude Code configuration.
+
+Read the README at https://github.com/longzu-ComputerScience/vmax-workflow and inspect the actual installation, including CODEX_HOME, CLAUDE_CONFIG_DIR, the installation manifest, and the shared skill link. Check for active updates, writers, and other sessions before making changes.
+
+Back up the current skill, manifest, and affected instruction files. Remove only the Vmax Workflow bootstrap block (and its exact heading if present) from AGENTS.md and CLAUDE.md. Remove the verified Claude junction or symlink itself, not its target through the link, then remove the verified canonical Vmax Workflow skill directory. Archive the installation manifest and remove the active copy so a later reinstall can succeed.
+
+Preserve learned rules, proposals, event history, existing backups, unrelated instructions, other skills, and project repositories. Do not uninstall Codex or Claude Code. Do not delete or overwrite unexpected files or follow unexpected links; stop and report conflicts. Verify that the skill and its bootstrap references are no longer active, that the preserved data is intact, and report what was removed, backed up, or left unchanged.
+```
+
 ## Tài liệu tham khảo
 
 - [Codex skills](https://developers.openai.com/codex/skills/)
